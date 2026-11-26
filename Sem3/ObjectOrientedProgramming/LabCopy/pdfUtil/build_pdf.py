@@ -147,7 +147,46 @@ Time: 10h 25m 45s""",
 Predefined to User-defined (Constructor): 135 mins
 User-defined to Predefined (Operator): 135
 User-defined to User-defined (Constructor): 2 hrs 15 mins
-User-defined to User-defined (Operator): 150 mins"""
+User-defined to User-defined (Operator): 150 mins""",
+
+    "14-SpecialOperators.cpp": """$ ./14-SpecialOperators
+Gaurav says hello!
+Gaurav's marks in Math: 12
+Gaurav's marks in OOPs: 14""",
+
+    "15-InheritanceAndAccessControl.cpp": """$ ./15-InheritanceAndAccessControl
+Protected Inheritance -> prot: 20, pub: 30
+Granted Access -> pub: 30
+
+--- Multiple Inheritance & Virtual Base Class ---
+Person constructor: Bhaskar
+Student constructor
+Employee constructor
+Intern constructor
+Intern -> Name: Bhaskar, Roll: 101, ID: 501
+Intern destructor
+Employee destructor
+Student destructor
+Person destructor""",
+
+    "16-VirtualFunctionsAndPolymorphism.cpp": """$ ./16-VirtualFunctionsAndPolymorphism
+Diamond resolved -> Category: 2D Geometry
+Shape::identify() -> Early Binding
+Circle::describe() -> Late Binding
+Area of Circle: 78.5""",
+
+    "17-FileHandlingReadWriteEOF.cpp": """$ ./17-FileHandlingReadWriteEOF
+Records written to file.
+Roll: 101, Name: Bhaskar, Marks: 94.5
+Roll: 102, Name: Ayush, Marks: 88
+End of file reached.""",
+
+    "18-TemplatesAndExceptionHandling.cpp": """$ ./18-TemplatesAndExceptionHandling
+Template value: 42
+Template value: OOP Lab
+Caught int: 0
+Caught message: Negative value
+Caught uncaught exception in catch-all (...)"""
 }
 
 titles = {
@@ -163,7 +202,12 @@ titles = {
     "10-OperatorOverloading.cpp": "Operator Overloading (Unary '-' and Binary '+', '-')",
     "11-PrefixPostfixOperators.cpp": "Prefix and Postfix Unary Operators (++ and --) Overloading",
     "12-StreamOperatorOverloading.cpp": "Stream Insertion (<<) and Extraction (>>) Operator Overloading",
-    "13-TypeConversion.cpp": "Four-Way User-Defined Data Type Conversions"
+    "13-TypeConversion.cpp": "Four-Way User-Defined Data Type Conversions",
+    "14-SpecialOperators.cpp": "Overloading Special Operators (Subscript, Function Call, and Comma)",
+    "15-InheritanceAndAccessControl.cpp": "Inheritance Access Control, Granting Access, Multiple & Virtual Base Classes",
+    "16-VirtualFunctionsAndPolymorphism.cpp": "Virtual Base Class (Diamond Problem), Virtual & Pure Virtual Functions, Early vs. Late Binding",
+    "17-FileHandlingReadWriteEOF.cpp": "Binary File Handling using read(), write() and Detecting EOF",
+    "18-TemplatesAndExceptionHandling.cpp": "Function & Class Templates and Exception Handling Mechanisms"
 }
 
 programs = []

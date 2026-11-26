@@ -108,6 +108,11 @@
   [11], [Prefix and Postfix Unary Operators (++ and --) Overloading], context counter(page).at(<prog11>).first(), [],
   [12], [Stream Insertion (<<) and Extraction (>>) Operator Overloading], context counter(page).at(<prog12>).first(), [],
   [13], [Four-Way User-Defined Data Type Conversions], context counter(page).at(<prog13>).first(), [],
+  [14], [Overloading Special Operators (Subscript, Function Call, and Comma)], context counter(page).at(<prog14>).first(), [],
+  [15], [Inheritance Access Control, Granting Access, Multiple \& Virtual Base Classes], context counter(page).at(<prog15>).first(), [],
+  [16], [Virtual Base Class (Diamond Problem), Virtual \& Pure Virtual Functions, Early vs. Late Binding], context counter(page).at(<prog16>).first(), [],
+  [17], [Binary File Handling using read(), write() and Detecting EOF], context counter(page).at(<prog17>).first(), [],
+  [18], [Function \& Class Templates and Exception Handling Mechanisms], context counter(page).at(<prog18>).first(), [],
 )
 
 #pagebreak()
@@ -1268,5 +1273,424 @@ Predefined to User-defined (Constructor): 135 mins
 User-defined to Predefined (Operator): 135
 User-defined to User-defined (Constructor): 2 hrs 15 mins
 User-defined to User-defined (Operator): 150 mins
+  ```
+]
+#pagebreak()
+= Practical / Question No. 14 <prog14>
+#v(-4pt)
+#text(size: 10.5pt, weight: "semibold", fill: rgb("#1e3a8a"))[Overloading Special Operators (Subscript, Function Call, and Comma)]
+
+#block(
+  fill: rgb("#f1f5f9"),
+  stroke: 0.8pt + rgb("#cbd5e1"),
+  inset: (x: 8pt, y: 6pt),
+  radius: 3pt,
+  width: 100%,
+)[
+  #text(weight: "bold", fill: rgb("#0f172a"))[Question:] #h(3pt)
+  #text(fill: rgb("#1e293b"))[Write a C++ program to overload the subscript, function call and comma operators]
+]
+
+#v(2pt)
+#text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Source Code:]
+
+```cpp
+// Question: Write a C++ program to overload the subscript, function call and comma operators
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+class Results {
+    string name;
+    int math, oops, dsa;
+public:
+    Results(
+        string n = "",
+        int m = 0,
+        int o = 0,
+        int d = 0
+    ): name(n), math(m), oops(o), dsa(d) {}
+
+    void operator()() {
+        cout << name << " says hello!" << endl;
+    }
+
+    int operator[](int index) {
+        switch (index) {
+            case 0: return math;
+            case 1: return oops;
+            case 2: return dsa;
+            default: return -1;
+        }
+    }
+
+    int operator,(int index) {
+        return (*this)[index];
+    }
+};
+
+int main() {
+    Results gaurav("Gaurav", 12, 13, 14);
+    gaurav();
+    cout << "Gaurav's marks in Math: " << gaurav[0] << endl;
+    cout << "Gaurav's marks in OOPs: " << (gaurav, 2) << endl;
+}
+```
+
+#v(2pt)
+#block(breakable: false, width: 100%)[
+  #text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Example Output:]
+  ```text
+$ ./14-SpecialOperators
+Gaurav says hello!
+Gaurav's marks in Math: 12
+Gaurav's marks in OOPs: 14
+  ```
+]
+#pagebreak()
+= Practical / Question No. 15 <prog15>
+#v(-4pt)
+#text(size: 10.5pt, weight: "semibold", fill: rgb("#1e3a8a"))[Inheritance Access Control, Granting Access, Multiple \& Virtual Base Classes]
+
+#block(
+  fill: rgb("#f1f5f9"),
+  stroke: 0.8pt + rgb("#cbd5e1"),
+  inset: (x: 8pt, y: 6pt),
+  radius: 3pt,
+  width: 100%,
+)[
+  #text(weight: "bold", fill: rgb("#0f172a"))[Question:] #h(3pt)
+  #text(fill: rgb("#1e293b"))[Write a C++ program to demonstrate base class access control, protected members, protected inheritance, granting access, multiple inheritance, virtual base classes, and constructor/destructor execution order with parameter passing.]
+]
+
+#v(2pt)
+#text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Source Code:]
+
+```cpp
+// Question: Write a C++ program to demonstrate base class access control, protected members,
+// protected inheritance, granting access, multiple inheritance, virtual base classes, and
+// constructor/destructor execution order with parameter passing.
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Base {
+protected:
+    int prot = 20;
+public:
+    int pub = 30;
+};
+
+class ProtectedDerived : protected Base {
+public:
+    void show() {
+        cout << "Protected Inheritance -> prot: " << prot << ", pub: " << pub << endl;
+    }
+};
+
+class GrantDerived : private Base {
+public:
+    using Base::pub; // Granting access to inherited public member
+};
+
+class Person {
+protected:
+    string name;
+public:
+    Person(string n) : name(n) { cout << "Person constructor: " << name << endl; }
+    ~Person() { cout << "Person destructor\n"; }
+};
+
+class Student : virtual public Person {
+protected:
+    int roll;
+public:
+    Student(string n, int r) : Person(n), roll(r) { cout << "Student constructor\n"; }
+    ~Student() { cout << "Student destructor\n"; }
+};
+
+class Employee : virtual public Person {
+protected:
+    int empId;
+public:
+    Employee(string n, int id) : Person(n), empId(id) { cout << "Employee constructor\n"; }
+    ~Employee() { cout << "Employee destructor\n"; }
+};
+
+class Intern : public Student, public Employee {
+public:
+    Intern(string n, int r, int id) : Person(n), Student(n, r), Employee(n, id) {
+        cout << "Intern constructor\n";
+    }
+    void display() {
+        cout << "Intern -> Name: " << name << ", Roll: " << roll << ", ID: " << empId << endl;
+    }
+    ~Intern() { cout << "Intern destructor\n"; }
+};
+
+int main() {
+    ProtectedDerived d1;
+    d1.show();
+
+    GrantDerived d2;
+    cout << "Granted Access -> pub: " << d2.pub << endl;
+
+    cout << "\n--- Multiple Inheritance & Virtual Base Class ---\n";
+    Intern intern("Bhaskar", 101, 501);
+    intern.display();
+
+    return 0;
+}
+```
+
+#v(2pt)
+#block(breakable: false, width: 100%)[
+  #text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Example Output:]
+  ```text
+$ ./15-InheritanceAndAccessControl
+Protected Inheritance -> prot: 20, pub: 30
+Granted Access -> pub: 30
+
+--- Multiple Inheritance & Virtual Base Class ---
+Person constructor: Bhaskar
+Student constructor
+Employee constructor
+Intern constructor
+Intern -> Name: Bhaskar, Roll: 101, ID: 501
+Intern destructor
+Employee destructor
+Student destructor
+Person destructor
+  ```
+]
+#pagebreak()
+= Practical / Question No. 16 <prog16>
+#v(-4pt)
+#text(size: 10.5pt, weight: "semibold", fill: rgb("#1e3a8a"))[Virtual Base Class (Diamond Problem), Virtual \& Pure Virtual Functions, Early vs. Late Binding]
+
+#block(
+  fill: rgb("#f1f5f9"),
+  stroke: 0.8pt + rgb("#cbd5e1"),
+  inset: (x: 8pt, y: 6pt),
+  radius: 3pt,
+  width: 100%,
+)[
+  #text(weight: "bold", fill: rgb("#0f172a"))[Question:] #h(3pt)
+  #text(fill: rgb("#1e293b"))[Write a C++ program to demonstrate virtual base classes (diamond problem), virtual functions, pure virtual functions (abstract class), and early vs. late binding.]
+]
+
+#v(2pt)
+#text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Source Code:]
+
+```cpp
+// Question: Write a C++ program to demonstrate virtual base classes (diamond problem),
+// virtual functions, pure virtual functions (abstract class), and early vs. late binding.
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Shape {
+public:
+    string category = "2D Geometry";
+    void identify() {
+        cout << "Shape::identify() -> Early Binding\n";
+    }
+    virtual void describe() {
+        cout << "Shape::describe()\n";
+    }
+    virtual double area() = 0; // Pure virtual function
+};
+
+class TwoDShape : virtual public Shape {};
+class ColoredShape : virtual public Shape {};
+
+class Circle : public TwoDShape, public ColoredShape {
+    double radius;
+public:
+    Circle(double r) : radius(r) {}
+    void identify() {
+        cout << "Circle::identify()\n";
+    }
+    void describe() override {
+        cout << "Circle::describe() -> Late Binding\n";
+    }
+    double area() override {
+        return 3.14 * radius * radius;
+    }
+};
+
+int main() {
+    Circle c(5);
+    cout << "Diamond resolved -> Category: " << c.category << endl;
+
+    Shape* ptr = &c;
+    ptr->identify();
+    ptr->describe();
+    cout << "Area of Circle: " << ptr->area() << endl;
+
+    return 0;
+}
+```
+
+#v(2pt)
+#block(breakable: false, width: 100%)[
+  #text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Example Output:]
+  ```text
+$ ./16-VirtualFunctionsAndPolymorphism
+Diamond resolved -> Category: 2D Geometry
+Shape::identify() -> Early Binding
+Circle::describe() -> Late Binding
+Area of Circle: 78.5
+  ```
+]
+#pagebreak()
+= Practical / Question No. 17 <prog17>
+#v(-4pt)
+#text(size: 10.5pt, weight: "semibold", fill: rgb("#1e3a8a"))[Binary File Handling using read(), write() and Detecting EOF]
+
+#block(
+  fill: rgb("#f1f5f9"),
+  stroke: 0.8pt + rgb("#cbd5e1"),
+  inset: (x: 8pt, y: 6pt),
+  radius: 3pt,
+  width: 100%,
+)[
+  #text(weight: "bold", fill: rgb("#0f172a"))[Question:] #h(3pt)
+  #text(fill: rgb("#1e293b"))[Write a C++ program to demonstrate file and stream operations including opening and closing files, binary read() and write() functions, and detecting end of file.]
+]
+
+#v(2pt)
+#text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Source Code:]
+
+```cpp
+// Question: Write a C++ program to demonstrate file and stream operations including
+// opening and closing files, binary read() and write() functions, and detecting end of file.
+
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+struct Student {
+    int roll;
+    char name[20];
+    float marks;
+};
+
+int main() {
+    Student s1[2] = {{101, "Bhaskar", 94.5f}, {102, "Ayush", 88.0f}};
+
+    ofstream out;
+    out.open("students.dat", ios::out | ios::binary);
+    out.write((char*)s1, sizeof(s1));
+    out.close();
+    cout << "Records written to file.\n";
+
+    ifstream in;
+    in.open("students.dat", ios::in | ios::binary);
+    Student s2;
+    while (in.read((char*)&s2, sizeof(s2))) {
+        cout << "Roll: " << s2.roll << ", Name: " << s2.name << ", Marks: " << s2.marks << endl;
+    }
+    if (in.eof()) {
+        cout << "End of file reached.\n";
+    }
+    in.close();
+
+    return 0;
+}
+```
+
+#v(2pt)
+#block(breakable: false, width: 100%)[
+  #text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Example Output:]
+  ```text
+$ ./17-FileHandlingReadWriteEOF
+Records written to file.
+Roll: 101, Name: Bhaskar, Marks: 94.5
+Roll: 102, Name: Ayush, Marks: 88
+End of file reached.
+  ```
+]
+#pagebreak()
+= Practical / Question No. 18 <prog18>
+#v(-4pt)
+#text(size: 10.5pt, weight: "semibold", fill: rgb("#1e3a8a"))[Function \& Class Templates and Exception Handling Mechanisms]
+
+#block(
+  fill: rgb("#f1f5f9"),
+  stroke: 0.8pt + rgb("#cbd5e1"),
+  inset: (x: 8pt, y: 6pt),
+  radius: 3pt,
+  width: 100%,
+)[
+  #text(weight: "bold", fill: rgb("#0f172a"))[Question:] #h(3pt)
+  #text(fill: rgb("#1e293b"))[Write a C++ program to demonstrate templates and exception handling (try, throw, catch, multiple catch blocks, uncaught exceptions, and catch-all handler).]
+]
+
+#v(2pt)
+#text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Source Code:]
+
+```cpp
+// Question: Write a C++ program to demonstrate templates and exception handling
+// (try, throw, catch, multiple catch blocks, uncaught exceptions, and catch-all handler).
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <class T>
+class Sample {
+    T val;
+public:
+    Sample(T v) : val(v) {}
+    void show() { cout << "Template value: " << val << endl; }
+};
+
+void check(int x) {
+    if (x == 0) throw 0;
+    if (x < 0) throw "Negative value";
+    throw 3.14;
+}
+
+int main() {
+    Sample<int> s1(42);
+    Sample<string> s2("OOP Lab");
+    s1.show();
+    s2.show();
+
+    int inputs[3] = {0, -5, 10};
+    for (int i = 0; i < 3; i++) {
+        try {
+            try {
+                check(inputs[i]);
+            } catch (int e) {
+                cout << "Caught int: " << e << endl;
+            } catch (const char* msg) {
+                cout << "Caught message: " << msg << endl;
+            }
+            // Uncaught double exception propagates to outer catch-all handler
+        } catch (...) {
+            cout << "Caught uncaught exception in catch-all (...)\n";
+        }
+    }
+
+    return 0;
+}
+```
+
+#v(2pt)
+#block(breakable: false, width: 100%)[
+  #text(size: 10pt, weight: "bold", fill: rgb("#0f172a"))[Example Output:]
+  ```text
+$ ./18-TemplatesAndExceptionHandling
+Template value: 42
+Template value: OOP Lab
+Caught int: 0
+Caught message: Negative value
+Caught uncaught exception in catch-all (...)
   ```
 ]
